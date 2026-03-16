@@ -1,6 +1,7 @@
 using Serilog;
 using HospitalManagement.Application.Extensions;
 using HospitalManagement.Infrastructure.Extensions;
+using HospitalManagementApi.Shared.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +31,8 @@ builder.Services.AddHealthChecks();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseCors("CorsPolicy");
+
 app.UseSwagger();
 app.UseSwaggerUI();
 
@@ -39,9 +42,9 @@ app.UseSwaggerUI();
 //Add support to logging request with SERILOG
 app.UseSerilogRequestLogging();
 
-app.UseAuthorization();
+app.UseMiddleware<ErrorHandlerMiddleware>();
 
-app.UseCors("CorsPolicy");
+app.UseAuthorization();
 
 app.MapControllers();
 //redis cache
