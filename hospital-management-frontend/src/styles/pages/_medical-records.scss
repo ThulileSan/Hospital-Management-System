@@ -1,0 +1,43 @@
+.record-card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $border-radius-lg;
+  padding: $sp-5;
+  box-shadow: $shadow;
+  margin-bottom: $sp-4;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $sp-4;
+    padding-bottom: $sp-3;
+    border-bottom: 1px solid $border;
+  }
+
+  &__date   { font-size: $font-size-sm; color: $text-muted; margin-top: 2px; }
+  &__doctor { font-size: $font-size-sm; color: $primary; }
+
+  &__section {
+    margin-bottom: $sp-4;
+    &-title { font-size: $font-size-xs; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: $text-muted; margin-bottom: $sp-2; }
+    p { font-size: $font-size-sm; color: $text; }
+  }
+
+  &__vitals {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: $sp-3;
+    margin-top: $sp-4;
+    @media (max-width: 768px) { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  &__vital {
+    text-align: center;
+    padding: $sp-3;
+    background-color: $bg;
+    border-radius: $border-radius;
+    &-label { font-size: $font-size-xs; color: $text-muted; margin-bottom: $sp-1; }
+    &-value { font-size: $font-size-base; font-weight: 600; color: $text; }
+  }
+}

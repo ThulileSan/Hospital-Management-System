@@ -1,0 +1,29 @@
+.patient-detail {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: $sp-5;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+
+  &__sidebar { display: flex; flex-direction: column; gap: $sp-4; }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $sp-4;
+}
+
+.info-item {
+  &__label {
+    font-size: $font-size-xs;
+    color: $text-muted;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  &__value {
+    font-size: $font-size-sm;
+    color: $text;
+    margin-top: 2px;
+  }
+}

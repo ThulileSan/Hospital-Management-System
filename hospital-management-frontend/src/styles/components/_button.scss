@@ -1,0 +1,47 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  padding: $sp-2 $sp-4;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  border-radius: $border-radius;
+  transition: all $transition;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  svg { width: 16px; height: 16px; }
+
+  &--primary {
+    background-color: $primary;
+    color: #fff;
+    border-color: $primary;
+    &:hover { background-color: $primary-dark; border-color: $primary-dark; }
+  }
+
+  &--secondary {
+    background-color: $surface;
+    color: $text;
+    border-color: $border;
+    &:hover { background-color: $bg; }
+  }
+
+  &--danger {
+    background-color: $danger;
+    color: #fff;
+    border-color: $danger;
+    &:hover { background-color: darken($danger, 8%); }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $text-muted;
+    &:hover { background-color: $bg; color: $text; }
+  }
+
+  &--sm { padding: $sp-1 $sp-3; font-size: $font-size-xs; }
+  &--lg { padding: $sp-3 $sp-6; font-size: $font-size-base; }
+  &--full { width: 100%; justify-content: center; }
+
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}

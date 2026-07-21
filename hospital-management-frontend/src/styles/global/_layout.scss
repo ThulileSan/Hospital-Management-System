@@ -1,0 +1,99 @@
+@use 'variables' as *;
+
+// ── Root shell: sidebar + content side by side
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+// ── Main scrollable area (offset by sidebar)
+.main-content {
+  flex: 1;
+  margin-left: $sidebar-width;
+  padding: $sp-6;
+  min-height: 100vh;
+  background-color: $bg;
+}
+
+// ── Page header row (title + action buttons)
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: $sp-6;
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: 700;
+    color: $text;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: $text-sm;
+    color: $text-muted;
+    margin-top: $sp-1;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $sp-3;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}
+
+// ── Feedback states
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $sp-12;
+  color: $text-muted;
+  font-size: $text-sm;
+  gap: $sp-2;
+}
+
+.empty-state {
+  text-align: center;
+  padding: $sp-12;
+  color: $text-muted;
+
+  &__icon {
+    margin: 0 auto $sp-4;
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+  }
+
+  &__title {
+    font-size: $text-base;
+    font-weight: 600;
+    color: $text;
+    margin-bottom: $sp-1;
+  }
+
+  p { font-size: $text-sm; }
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-3;
+  border-radius: $radius;
+  padding: $sp-3 $sp-4;
+  font-size: $text-sm;
+  margin-bottom: $sp-4;
+
+  &--error {
+    background-color: $danger-light;
+    color: $danger;
+    border: 1px solid rgba($danger, 0.25);
+  }
+
+  &--success {
+    background-color: $success-light;
+    color: $success;
+    border: 1px solid rgba($success, 0.25);
+  }
+}

@@ -1,0 +1,49 @@
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $sp-4;
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 640px)  { grid-template-columns: 1fr; }
+}
+
+.doctor-card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $border-radius-lg;
+  padding: $sp-5;
+  box-shadow: $shadow;
+  transition: box-shadow $transition;
+  &:hover { box-shadow: $shadow-md; }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $sp-3;
+  }
+
+  &__name { font-size: $font-size-base; font-weight: 600; color: $text; }
+  &__dept { font-size: $font-size-sm; color: $primary; margin-top: 2px; }
+
+  &__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $sp-2;
+    margin-top: $sp-3;
+    padding-top: $sp-3;
+    border-top: 1px solid $border;
+    font-size: $font-size-xs;
+    color: $text-muted;
+  }
+
+  &__info-item { display: flex; flex-direction: column; gap: 2px; }
+  &__info-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+}
+
+.doctors-filters {
+  display: flex;
+  gap: $sp-3;
+  margin-bottom: $sp-5;
+  flex-wrap: wrap;
+  align-items: center;
+}

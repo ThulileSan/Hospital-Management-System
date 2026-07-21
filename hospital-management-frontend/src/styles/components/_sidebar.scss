@@ -1,0 +1,78 @@
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: $sidebar-width;
+  height: 100vh;
+  background-color: $sidebar-bg;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+
+  &__logo {
+    padding: $sp-5 $sp-6;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+
+    &-title {
+      font-size: $font-size-base;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+    }
+
+    &-subtitle {
+      font-size: $font-size-xs;
+      color: $sidebar-text;
+      display: block;
+      margin-top: 2px;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    padding: $sp-3 0;
+  }
+
+  &__section-label {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $sidebar-text;
+    padding: $sp-4 $sp-6 $sp-2;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    padding: 10px $sp-6;
+    color: $sidebar-text;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    transition: background-color $transition, color $transition;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+
+    &:hover {
+      background-color: $sidebar-hover;
+      color: #fff;
+    }
+
+    &--active {
+      background-color: $sidebar-active-bg;
+      color: $sidebar-text-active;
+      &:hover { background-color: $primary-dark; }
+    }
+
+    svg { flex-shrink: 0; width: 18px; height: 18px; }
+  }
+
+  &__footer {
+    padding: $sp-4 $sp-6;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: $font-size-xs;
+    color: $sidebar-text;
+  }
+}

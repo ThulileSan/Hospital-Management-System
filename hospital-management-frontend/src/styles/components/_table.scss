@@ -1,0 +1,43 @@
+.table-wrapper { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  thead {
+    background-color: $bg;
+    border-bottom: 2px solid $border;
+
+    th {
+      padding: $sp-3 $sp-4;
+      text-align: left;
+      font-weight: 600;
+      color: $text-muted;
+      font-size: $font-size-xs;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $border;
+      transition: background-color $transition;
+      &:hover { background-color: #f8fafc; }
+      &:last-child { border-bottom: none; }
+    }
+
+    td {
+      padding: $sp-3 $sp-4;
+      color: $text;
+      vertical-align: middle;
+    }
+  }
+}
+
+.table-actions {
+  display: flex;
+  gap: $sp-2;
+}

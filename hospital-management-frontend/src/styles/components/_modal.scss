@@ -1,0 +1,50 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: $sp-4;
+}
+
+.modal {
+  background-color: $surface;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  &--lg { max-width: 768px; }
+
+  &__header {
+    padding: $sp-5 $sp-6;
+    border-bottom: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title { font-size: $font-size-lg; font-weight: 600; color: $text; }
+
+  &__close {
+    color: $text-muted;
+    padding: $sp-1;
+    border-radius: $border-radius;
+    transition: all $transition;
+    &:hover { background-color: $bg; color: $text; }
+    svg { width: 20px; height: 20px; }
+  }
+
+  &__body { padding: $sp-6; }
+
+  &__footer {
+    padding: $sp-4 $sp-6;
+    border-top: 1px solid $border;
+    display: flex;
+    justify-content: flex-end;
+    gap: $sp-3;
+  }
+}

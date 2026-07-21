@@ -1,0 +1,14 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px $sp-2;
+  border-radius: 9999px;
+  font-size: $font-size-xs;
+  font-weight: 500;
+
+  &--green  { background-color: $success-light; color: $success; }
+  &--red    { background-color: $danger-light;  color: $danger;  }
+  &--amber  { background-color: $warning-light; color: $warning; }
+  &--blue   { background-color: $primary-light; color: $primary; }
+  &--gray   { background-color: #f1f5f9;        color: $secondary; }
+}

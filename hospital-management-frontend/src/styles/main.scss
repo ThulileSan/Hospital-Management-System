@@ -1,0 +1,16 @@
+// ─────────────────────────────────────────────────────────
+//  main.scss — single entry point imported in root layout
+//
+//  Rule: never use @import (deprecated).
+//  Each partial below owns its own @use 'variables' as *
+//  so variables never leak — they are always explicit.
+// ─────────────────────────────────────────────────────────
+
+// ── 1. Global base (reset + typography baselines)
+@use 'global/reset';
+
+// ── 2. Layout abstractions
+@use 'global/layout';
+
+// ── Component and page partials are added here
+//    as each is delivered in subsequent prompts.

@@ -1,0 +1,70 @@
+.card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow;
+
+  &__header {
+    padding: $sp-4 $sp-6;
+    border-bottom: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $text;
+  }
+
+  &__body { padding: $sp-6; }
+
+  &__footer {
+    padding: $sp-4 $sp-6;
+    border-top: 1px solid $border;
+    background-color: $bg;
+    border-radius: 0 0 $border-radius-lg $border-radius-lg;
+    display: flex;
+    justify-content: flex-end;
+    gap: $sp-3;
+  }
+}
+
+.stat-card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $border-radius-lg;
+  padding: $sp-6;
+  box-shadow: $shadow;
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: $border-radius;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $sp-4;
+    svg { width: 22px; height: 22px; }
+
+    &--blue  { background-color: $primary-light; color: $primary; }
+    &--green { background-color: $success-light; color: $success; }
+    &--amber { background-color: $warning-light; color: $warning; }
+    &--red   { background-color: $danger-light;  color: $danger;  }
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $text-muted;
+    font-weight: 500;
+    margin-bottom: $sp-1;
+  }
+
+  &__value {
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    color: $text;
+    line-height: 1;
+  }
+}

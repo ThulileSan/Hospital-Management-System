@@ -1,0 +1,105 @@
+.form {
+  &__group { margin-bottom: $sp-5; }
+
+  &__label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $text;
+    margin-bottom: $sp-2;
+    &--required::after { content: ' *'; color: $danger; }
+  }
+
+  &__input,
+  &__select,
+  &__textarea {
+    display: block;
+    width: 100%;
+    padding: $sp-2 $sp-3;
+    border: 1px solid $border;
+    border-radius: $border-radius;
+    background-color: $surface;
+    color: $text;
+    font-size: $font-size-sm;
+    transition: border-color $transition, box-shadow $transition;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    }
+    &::placeholder { color: $text-light; }
+    &:disabled { background-color: $bg; cursor: not-allowed; }
+  }
+
+  &__select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: $sp-8;
+  }
+
+  &__textarea { resize: vertical; min-height: 100px; }
+
+  &__error { font-size: $font-size-xs; color: $danger; margin-top: $sp-1; }
+  &__hint  { font-size: $font-size-xs; color: $text-muted; margin-top: $sp-1; }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $sp-4;
+    @media (max-width: 640px) { grid-template-columns: 1fr; }
+  }
+
+  &__row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $sp-4;
+    @media (max-width: 768px) { grid-template-columns: 1fr; }
+  }
+
+  &__section-title {
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $text;
+    margin-bottom: $sp-4;
+    padding-bottom: $sp-2;
+    border-bottom: 1px solid $border;
+    margin-top: $sp-6;
+    &:first-child { margin-top: 0; }
+  }
+}
+
+.search-bar {
+  display: flex;
+  gap: $sp-3;
+  align-items: center;
+  margin-bottom: $sp-5;
+
+  &__input-wrapper {
+    position: relative;
+    flex: 1;
+    svg {
+      position: absolute;
+      left: $sp-3;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: $text-muted;
+      pointer-events: none;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: $sp-2 $sp-3 $sp-2 36px;
+    border: 1px solid $border;
+    border-radius: $border-radius;
+    font-size: $font-size-sm;
+    background-color: $surface;
+    color: $text;
+    &:focus { outline: none; border-color: $primary; }
+  }
+}

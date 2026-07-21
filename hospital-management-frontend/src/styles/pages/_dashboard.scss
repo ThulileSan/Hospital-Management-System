@@ -1,0 +1,39 @@
+.dashboard {
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $sp-5;
+    margin-bottom: $sp-8;
+    @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 640px)  { grid-template-columns: 1fr; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $sp-5;
+    @media (max-width: 768px) { grid-template-columns: 1fr; }
+  }
+
+  &__quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-3;
+  }
+
+  &__quick-action {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    padding: $sp-3 $sp-4;
+    border: 1px solid $border;
+    border-radius: $border-radius;
+    background-color: $surface;
+    transition: all $transition;
+    color: $text;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    &:hover { border-color: $primary; background-color: $primary-light; color: $primary; }
+    svg { color: $primary; width: 18px; height: 18px; }
+  }
+}

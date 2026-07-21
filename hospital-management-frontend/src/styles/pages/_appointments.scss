@@ -1,0 +1,27 @@
+.appointment-form {
+  max-width: 680px;
+
+  &__patient-result {
+    background-color: $primary-light;
+    border: 1px solid $primary;
+    border-radius: $border-radius;
+    padding: $sp-3 $sp-4;
+    margin-top: $sp-2;
+    font-size: $font-size-sm;
+    color: $primary;
+    strong { display: block; color: $text; font-size: $font-size-base; }
+    span   { color: $text-muted; font-size: $font-size-xs; }
+  }
+}
+
+.appointment-rules {
+  background-color: $bg;
+  border: 1px solid $border;
+  border-radius: $border-radius;
+  padding: $sp-4;
+  margin-bottom: $sp-5;
+  font-size: $font-size-xs;
+  color: $text-muted;
+  li { padding: 2px 0; }
+  li::before { content: '• '; color: $primary; }
+}
