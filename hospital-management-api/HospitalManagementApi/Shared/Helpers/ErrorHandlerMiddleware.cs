@@ -60,7 +60,7 @@ namespace HospitalManagementApi.Shared.Helpers
                 }
                 else if (error.InnerException is SqlException fkEx && fkEx.Number == 547)
                 {
-                    var regex = new Regex(@"The\s+(?<ActionName>INSERT|UPDATE|DELETE)\s+statement\s+conflicted\s+with\s+the\s+(?<ConflictReason>CHECK|REFERENCE|UNIQUE|FOREIGN KEY)\s+constraint\s+\"(?<ConstraintName>[^\"]+)\"\.\s+The\s+conflict\s+occurred\s+in\s+database\s+\"(?<Database>[^\"]+)\",\s+table\s+\"(?<Table>[^\"]+)\",\s+column\s+'(?<Column>[^']+)'", RegexOptions.IgnoreCase);
+                    var regex = new Regex(@"The\s+(?<ActionName>INSERT|UPDATE|DELETE)\s+statement\s+conflicted\s+with\s+the\s+(?<ConflictReason>CHECK|REFERENCE|UNIQUE|FOREIGN KEY)\s+constraint\s+""(?<ConstraintName>[^""]+)""\.\s+The\s+conflict\s+occurred\s+in\s+database\s+""(?<Database>[^""]+)"",\s+table\s+""(?<Table>[^""]+)"",\s+column\s+'(?<Column>[^']+)'", RegexOptions.IgnoreCase);
                     var match = regex.Match(error.InnerException.Message);
                     if (match.Success)
                     {

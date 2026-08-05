@@ -1,0 +1,151 @@
+@use '../styles/global/variables' as *;
+
+.dashboard {
+  max-width: 1200px;
+}
+
+.welcome {
+  margin-bottom: $sp-8;
+
+  &Title {
+    font-size: $text-3xl;
+    font-weight: 700;
+    color: $text;
+    line-height: 1.2;
+  }
+
+  &Sub {
+    font-size: $text-sm;
+    color: $text-muted;
+    margin-top: $sp-1;
+  }
+}
+
+// ── Section
+.section {
+  margin-bottom: $sp-8;
+}
+
+.sectionTitle {
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $text-muted;
+  margin-bottom: $sp-4;
+}
+
+// ── Stat cards
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $sp-4;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px)  { grid-template-columns: 1fr; }
+}
+
+.statCard {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $sp-5;
+  box-shadow: $shadow;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statLabel {
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $text-muted;
+}
+
+.statIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &.blue   { background: $primary-light; color: $primary; }
+  &.green  { background: $success-light; color: $success; }
+  &.amber  { background: $warning-light; color: $warning; }
+  &.teal   { background: #ccfbf1; color: #0f766e; }
+}
+
+.statValue {
+  font-size: $text-3xl;
+  font-weight: 700;
+  color: $text;
+  line-height: 1;
+}
+
+.statError {
+  font-size: $text-sm;
+  color: $danger;
+}
+
+// ── Quick actions
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $sp-4;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px)  { grid-template-columns: 1fr; }
+}
+
+.actionCard {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $sp-5;
+  box-shadow: $shadow;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $sp-3;
+  text-decoration: none;
+  color: $text;
+  transition: box-shadow $transition, border-color $transition, transform $transition;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: $primary-light;
+    transform: translateY(-1px);
+  }
+}
+
+.actionIcon {
+  width: 40px;
+  height: 40px;
+  background: $primary-light;
+  color: $primary;
+  border-radius: $radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionLabel {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $text;
+}
+
+.actionDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.4;
+}

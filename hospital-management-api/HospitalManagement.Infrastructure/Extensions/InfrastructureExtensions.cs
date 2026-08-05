@@ -2,8 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using HospitalManagement.Domain.Interfaces.Repositories;
+using HospitalManagement.Application.Interfaces;
 using HospitalManagement.Infrastructure.Data;
 using HospitalManagement.Infrastructure.Repositories;
+using HospitalManagement.Infrastructure.Services;
 
 namespace HospitalManagement.Infrastructure.Extensions
 {
@@ -23,6 +25,10 @@ namespace HospitalManagement.Infrastructure.Extensions
             services.AddScoped<IMedicalRecordRepository, MedicalRecordRepository>();
             services.AddScoped<IPrescriptionRepository, PrescriptionRepository>();
             services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            services.AddScoped<IGoogleCalendarTokenRepository, GoogleCalendarTokenRepository>();
+            services.AddScoped<IGoogleCalendarService, GoogleCalendarService>();
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddHttpClient<IAiService, AiService>();
         }
     }
 }

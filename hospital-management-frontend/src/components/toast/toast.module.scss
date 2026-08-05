@@ -1,0 +1,81 @@
+@use '../../styles/global/variables' as *;
+
+.toastContainer {
+  position: fixed;
+  top: $sp-5;
+  right: $sp-5;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  min-width: 300px;
+  max-width: 420px;
+  padding: $sp-3 $sp-4;
+  border-radius: $radius;
+  box-shadow: $shadow-md;
+  font-size: $text-sm;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: slideIn 0.2s ease;
+
+  &.success {
+    background: $success-light;
+    color: $success;
+    border: 1px solid #86efac;
+  }
+
+  &.error {
+    background: $danger-light;
+    color: $danger;
+    border: 1px solid #fca5a5;
+  }
+
+  &.warning {
+    background: $warning-light;
+    color: $warning;
+    border: 1px solid #fcd34d;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+
+  &:hover { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

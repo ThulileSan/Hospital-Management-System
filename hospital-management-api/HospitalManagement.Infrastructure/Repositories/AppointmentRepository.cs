@@ -117,6 +117,19 @@ namespace HospitalManagement.Infrastructure.Repositories
                 .ToListAsync(cancellationToken);
         }
 
+        public async Task<IEnumerable<Appointment>> GetAppointmentsNeedingReminderAsync(DateTime windowStart, DateTime windowEnd, CancellationToken cancellationToken = default)
+        {
+            return await _dbSet
+                .Include(a => a.Patient)
+                .Include(a => a.Doctor)
+                .Where(a => a.Status == AppointmentStatus.Scheduled &&
+                            !a.ReminderSent &&
+                            a.AppointmentDateTime >= windowStart &&
+                            a.AppointmentDateTime <= windowEnd)
+                .OrderBy(a => a.AppointmentDateTime)
+                .ToListAsync(cancellationToken);
+        }
+
         public override async Task<Appointment> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
             return await _dbSet

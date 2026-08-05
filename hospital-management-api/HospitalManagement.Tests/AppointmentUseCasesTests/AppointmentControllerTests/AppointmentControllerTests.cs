@@ -7,6 +7,7 @@ using HospitalManagement.Application.Mappings;
 using HospitalManagement.Application.UseCases.AppointmentUseCases;
 using HospitalManagement.Domain.Common.Exceptions;
 using HospitalManagement.Domain.Entities;
+using HospitalManagement.Application.Interfaces;
 using HospitalManagement.Domain.Interfaces.Repositories;
 using HospitalManagement.Tests.AppointmentUseCasesTests.Helpers;
 using HospitalManagement.Tests.PatientUseCasesTests.Helpers;
@@ -21,6 +22,8 @@ namespace HospitalManagement.Tests.AppointmentUseCasesTests.AppointmentControlle
         private readonly Mock<IAppointmentRepository> _appointmentRepositoryMock = new();
         private readonly Mock<IPatientRepository> _patientRepositoryMock = new();
         private readonly Mock<IDoctorRepository> _doctorRepositoryMock = new();
+        private readonly Mock<IGoogleCalendarService> _googleCalendarServiceMock = new();
+        private readonly Mock<IEmailService> _emailServiceMock = new();
         private readonly AppointmentsController _appointmentsController;
 
         private readonly ScheduleAppointmentUseCase _scheduleAppointmentUseCase;
@@ -34,10 +37,13 @@ namespace HospitalManagement.Tests.AppointmentUseCasesTests.AppointmentControlle
             });
             _mapper = mapperConfig.CreateMapper();
 
+            _emailServiceMock.Setup(x => x.IsEnabled).Returns(false);
             _scheduleAppointmentUseCase = new ScheduleAppointmentUseCase(
                 _appointmentRepositoryMock.Object,
                 _patientRepositoryMock.Object,
                 _doctorRepositoryMock.Object,
+                _googleCalendarServiceMock.Object,
+                _emailServiceMock.Object,
                 _mapper);
             _updateAppointmentUseCase = new UpdateAppointmentUseCase(
                 _appointmentRepositoryMock.Object,

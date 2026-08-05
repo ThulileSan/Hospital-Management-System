@@ -97,3 +97,11 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Reference projects (not part of this repo)
+ScottRodgerAssurance/

@@ -15,6 +15,7 @@ namespace HospitalManagement.Infrastructure.Data
         public virtual DbSet<MedicalRecord> MedicalRecords { get; set; }
         public virtual DbSet<Prescription> Prescriptions { get; set; }
         public virtual DbSet<AuditLog> AuditLogs { get; set; }
+        public virtual DbSet<GoogleCalendarToken> GoogleCalendarTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -91,6 +92,8 @@ namespace HospitalManagement.Infrastructure.Data
                       .WithMany(d => d.Appointments)
                       .HasForeignKey(a => a.DoctorId)
                       .OnDelete(DeleteBehavior.Restrict);
+
+                entity.Property(a => a.GoogleEventId).HasMaxLength(200);
             });
 
             // Configure MedicalRecord entity
@@ -153,6 +156,21 @@ namespace HospitalManagement.Infrastructure.Data
 
                 entity.HasIndex(al => new { al.EntityName, al.EntityId }).HasDatabaseName("IX_AuditLog_Entity");
                 entity.HasIndex(al => al.PerformedAt).HasDatabaseName("IX_AuditLog_PerformedAt");
+            });
+
+            // Configure GoogleCalendarToken entity
+            modelBuilder.Entity<GoogleCalendarToken>(entity =>
+            {
+                entity.HasKey(t => t.Id);
+                entity.HasIndex(t => t.DoctorId).IsUnique();
+
+                entity.Property(t => t.AccessToken).IsRequired().HasMaxLength(500);
+                entity.Property(t => t.RefreshToken).IsRequired().HasMaxLength(500);
+
+                entity.HasOne(t => t.Doctor)
+                      .WithOne()
+                      .HasForeignKey<GoogleCalendarToken>(t => t.DoctorId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
 
             base.OnModelCreating(modelBuilder);

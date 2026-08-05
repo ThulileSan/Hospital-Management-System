@@ -16,6 +16,9 @@ namespace HospitalManagement.Domain.Entities
         public AppointmentStatus Status { get; set; } = AppointmentStatus.Scheduled;
         public string? Reason { get; set; }
         public string? Notes { get; set; }
+        public string? GoogleEventId { get; set; }
+        public bool ConfirmationSent { get; set; }
+        public bool ReminderSent { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? UpdatedDate { get; set; }
 

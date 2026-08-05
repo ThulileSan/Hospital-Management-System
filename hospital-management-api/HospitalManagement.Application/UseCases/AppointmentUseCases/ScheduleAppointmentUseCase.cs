@@ -1,5 +1,6 @@
 using AutoMapper;
 using HospitalManagement.Application.DTOs.Appointments;
+using HospitalManagement.Application.Interfaces;
 using HospitalManagement.Domain.Aggregates.AppointmentAggregates;
 using HospitalManagement.Domain.Common.Exceptions;
 using HospitalManagement.Domain.Entities;
@@ -12,17 +13,23 @@ namespace HospitalManagement.Application.UseCases.AppointmentUseCases
         private readonly IAppointmentRepository _appointmentRepository;
         private readonly IPatientRepository _patientRepository;
         private readonly IDoctorRepository _doctorRepository;
+        private readonly IGoogleCalendarService _googleCalendarService;
+        private readonly IEmailService _emailService;
         private readonly IMapper _mapper;
 
         public ScheduleAppointmentUseCase(
             IAppointmentRepository appointmentRepository,
             IPatientRepository patientRepository,
             IDoctorRepository doctorRepository,
+            IGoogleCalendarService googleCalendarService,
+            IEmailService emailService,
             IMapper mapper)
         {
             _appointmentRepository = appointmentRepository;
             _patientRepository = patientRepository;
             _doctorRepository = doctorRepository;
+            _googleCalendarService = googleCalendarService;
+            _emailService = emailService;
             _mapper = mapper;
         }
 
@@ -59,6 +66,58 @@ namespace HospitalManagement.Application.UseCases.AppointmentUseCases
             appointmentAggregate.InitializeAdd();
 
             var appointmentResponse = await _appointmentRepository.AddAsync(appointment, cancellationToken);
+
+            // Sync to Google Calendar if doctor is connected
+            try
+            {
+                if (await _googleCalendarService.IsDoctorConnectedAsync(doctor.DoctorId, cancellationToken))
+                {
+                    var googleEventId = await _googleCalendarService.CreateAppointmentEventAsync(
+                        doctor.DoctorId,
+                        patient.FullName,
+                        doctor.DisplayName,
+                        appointmentResponse.AppointmentDateTime,
+                        appointmentResponse.Duration,
+                        appointmentResponse.Reason,
+                        cancellationToken);
+
+                    if (googleEventId != null)
+                    {
+                        appointmentResponse.GoogleEventId = googleEventId;
+                        await _appointmentRepository.UpdateAsync(appointmentResponse, cancellationToken);
+                    }
+                }
+            }
+            catch
+            {
+                // Google Calendar sync failure should not block appointment creation
+            }
+
+            // Send email confirmation to the patient (non-blocking)
+            try
+            {
+                if (_emailService.IsEnabled && !string.IsNullOrWhiteSpace(patient.Email))
+                {
+                    var sent = await _emailService.SendAppointmentConfirmationAsync(
+                        patient.Email,
+                        patient.FullName,
+                        doctor.DisplayName,
+                        appointmentResponse.AppointmentDateTime,
+                        appointmentResponse.Reason,
+                        cancellationToken);
+
+                    if (sent)
+                    {
+                        appointmentResponse.ConfirmationSent = true;
+                        await _appointmentRepository.UpdateAsync(appointmentResponse, cancellationToken);
+                    }
+                }
+            }
+            catch
+            {
+                // Email notification failure should not block appointment creation
+            }
+
             return _mapper.Map<AppointmentDto>(appointmentResponse);
         }
     }

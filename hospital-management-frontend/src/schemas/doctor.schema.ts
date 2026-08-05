@@ -10,7 +10,7 @@ export const doctorAddSchema = z.object({
   email: z.string().email('Invalid email').optional().or(z.literal('')),
   workingHoursStart: z.string().min(1, 'Working hours start is required'),
   workingHoursEnd: z.string().min(1, 'Working hours end is required'),
-  maxDailyAppointments: z.number().min(1).max(100).default(20),
+  maxDailyAppointments: z.number().min(1, 'Max daily appointments is required').max(100),
   hireDate: z.string().min(1, 'Hire date is required'),
 });
 

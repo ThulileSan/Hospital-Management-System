@@ -2,6 +2,7 @@ using Serilog;
 using HospitalManagement.Application.Extensions;
 using HospitalManagement.Infrastructure.Extensions;
 using HospitalManagementApi.Shared.Helpers;
+using HospitalManagementApi.BackgroundServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddResponseCaching(); //Redis cache
 builder.Services.AddHealthChecks();
+
+// Background service for WhatsApp appointment reminders
+builder.Services.AddHostedService<AppointmentReminderService>();
 
 var app = builder.Build();
 

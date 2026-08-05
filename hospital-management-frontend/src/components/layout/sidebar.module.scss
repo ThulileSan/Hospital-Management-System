@@ -1,0 +1,107 @@
+@use '../../styles/global/variables' as *;
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: $sidebar-width;
+  height: 100vh;
+  background-color: $sidebar-bg;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  padding: $sp-5 $sp-4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  &Icon {
+    width: 32px;
+    height: 32px;
+    background-color: $primary;
+    border-radius: $radius;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+
+  &Name {
+    font-size: $text-sm;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  &Sub {
+    font-size: $text-xs;
+    color: $sidebar-text;
+    margin-top: 1px;
+  }
+}
+
+.nav {
+  flex: 1;
+  padding: $sp-3 0;
+  overflow-y: auto;
+}
+
+.navSection {
+  margin-bottom: $sp-1;
+}
+
+.navLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $sidebar-text;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: $sp-3 $sp-4 $sp-1;
+  opacity: 0.6;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  padding: $sp-2 $sp-4;
+  margin: 1px $sp-2;
+  border-radius: $radius;
+  color: $sidebar-text;
+  font-size: $text-sm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color $transition, color $transition;
+  text-decoration: none;
+
+  svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background-color: $sidebar-hover;
+    color: #fff;
+  }
+
+  &.active {
+    background-color: $sidebar-active-bg;
+    color: $sidebar-text-active;
+  }
+}
+
+.footer {
+  padding: $sp-4;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: $text-xs;
+  color: $sidebar-text;
+  opacity: 0.5;
+  text-align: center;
+}

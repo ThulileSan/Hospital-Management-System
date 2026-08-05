@@ -12,5 +12,6 @@ namespace HospitalManagement.Domain.Interfaces.Repositories
         Task<IEnumerable<Appointment>> GetUpcomingAppointmentsAsync(int doctorId, CancellationToken cancellationToken = default);
         Task<IEnumerable<DateTime>> GetAvailableSlotsAsync(int doctorId, DateTime date, CancellationToken cancellationToken = default);
         Task<IEnumerable<Appointment>> GetByStatusAsync(AppointmentStatus status, CancellationToken cancellationToken = default);
+        Task<IEnumerable<Appointment>> GetAppointmentsNeedingReminderAsync(DateTime windowStart, DateTime windowEnd, CancellationToken cancellationToken = default);
     }
 }

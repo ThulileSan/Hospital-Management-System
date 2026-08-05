@@ -12,17 +12,20 @@ namespace HospitalManagementApi.Controllers
         private readonly UpdatePatientUseCase _updatePatientUseCase;
         private readonly GetPatientByIdUseCase _getPatientByIdUseCase;
         private readonly SearchPatientsUseCase _searchPatientsUseCase;
+        private readonly GetPatientAiSummaryUseCase _getPatientAiSummaryUseCase;
 
         public PatientsController(
             AddPatientUseCase addPatientUseCase,
             UpdatePatientUseCase updatePatientUseCase,
             GetPatientByIdUseCase getPatientByIdUseCase,
-            SearchPatientsUseCase searchPatientsUseCase)
+            SearchPatientsUseCase searchPatientsUseCase,
+            GetPatientAiSummaryUseCase getPatientAiSummaryUseCase)
         {
             _addPatientUseCase = addPatientUseCase;
             _updatePatientUseCase = updatePatientUseCase;
             _getPatientByIdUseCase = getPatientByIdUseCase;
             _searchPatientsUseCase = searchPatientsUseCase;
+            _getPatientAiSummaryUseCase = getPatientAiSummaryUseCase;
         }
 
         [HttpPost]
@@ -59,6 +62,15 @@ namespace HospitalManagementApi.Controllers
         {
             var patientsResult = await _searchPatientsUseCase.Execute(searchDto, cancellationToken);
             return Ok(patientsResult);
+        }
+
+        [HttpGet("{patientId}/ai-summary")]
+        [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetPatientAiSummary(int patientId,
+            CancellationToken cancellationToken = default)
+        {
+            var summary = await _getPatientAiSummaryUseCase.Execute(patientId, cancellationToken);
+            return Ok(new { summary });
         }
     }
 }

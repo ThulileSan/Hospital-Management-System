@@ -6,6 +6,7 @@ using HospitalManagement.Application.Mappings;
 using HospitalManagement.Application.UseCases.AppointmentUseCases;
 using HospitalManagement.Domain.Common.Exceptions;
 using HospitalManagement.Domain.Entities;
+using HospitalManagement.Application.Interfaces;
 using HospitalManagement.Domain.Interfaces.Repositories;
 using HospitalManagement.Tests.AppointmentUseCasesTests.Helpers;
 using HospitalManagement.Tests.PatientUseCasesTests.Helpers;
@@ -19,6 +20,8 @@ namespace HospitalManagement.Tests.AppointmentUseCasesTests
         private readonly Mock<IAppointmentRepository> _appointmentRepository = new();
         private readonly Mock<IPatientRepository> _patientRepository = new();
         private readonly Mock<IDoctorRepository> _doctorRepository = new();
+        private readonly Mock<IGoogleCalendarService> _googleCalendarService = new();
+        private readonly Mock<IEmailService> _emailService = new();
         private readonly IMapper _mapper;
 
         public ScheduleAppointmentUseCaseTests()
@@ -28,10 +31,13 @@ namespace HospitalManagement.Tests.AppointmentUseCasesTests
                 mc.AddProfile(new AppointmentMappingProfile());
             });
             _mapper = mappingConfig.CreateMapper();
+            _emailService.Setup(x => x.IsEnabled).Returns(false);
             _scheduleAppointmentUseCase = new ScheduleAppointmentUseCase(
                 _appointmentRepository.Object,
                 _patientRepository.Object,
                 _doctorRepository.Object,
+                _googleCalendarService.Object,
+                _emailService.Object,
                 _mapper
             );
         }
