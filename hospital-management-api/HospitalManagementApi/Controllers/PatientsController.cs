@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using HospitalManagement.Application.UseCases.PatientUseCases;
 using HospitalManagement.Application.DTOs.Patients;
+using HospitalManagement.Application.DTOs.Ai;
 
 namespace HospitalManagementApi.Controllers
 {
@@ -13,19 +14,22 @@ namespace HospitalManagementApi.Controllers
         private readonly GetPatientByIdUseCase _getPatientByIdUseCase;
         private readonly SearchPatientsUseCase _searchPatientsUseCase;
         private readonly GetPatientAiSummaryUseCase _getPatientAiSummaryUseCase;
+        private readonly CheckDrugInteractionsUseCase _checkDrugInteractionsUseCase;
 
         public PatientsController(
             AddPatientUseCase addPatientUseCase,
             UpdatePatientUseCase updatePatientUseCase,
             GetPatientByIdUseCase getPatientByIdUseCase,
             SearchPatientsUseCase searchPatientsUseCase,
-            GetPatientAiSummaryUseCase getPatientAiSummaryUseCase)
+            GetPatientAiSummaryUseCase getPatientAiSummaryUseCase,
+            CheckDrugInteractionsUseCase checkDrugInteractionsUseCase)
         {
             _addPatientUseCase = addPatientUseCase;
             _updatePatientUseCase = updatePatientUseCase;
             _getPatientByIdUseCase = getPatientByIdUseCase;
             _searchPatientsUseCase = searchPatientsUseCase;
             _getPatientAiSummaryUseCase = getPatientAiSummaryUseCase;
+            _checkDrugInteractionsUseCase = checkDrugInteractionsUseCase;
         }
 
         [HttpPost]
@@ -71,6 +75,16 @@ namespace HospitalManagementApi.Controllers
         {
             var summary = await _getPatientAiSummaryUseCase.Execute(patientId, cancellationToken);
             return Ok(new { summary });
+        }
+
+        [HttpPost("{patientId}/check-interactions")]
+        [ProducesResponseType(typeof(DrugInteractionResultDto), StatusCodes.Status200OK)]
+        public async Task<IActionResult> CheckDrugInteractions(int patientId,
+            [FromBody] DrugInteractionCheckDto request,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _checkDrugInteractionsUseCase.Execute(patientId, request, cancellationToken);
+            return Ok(result);
         }
     }
 }

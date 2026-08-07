@@ -17,6 +17,7 @@ namespace HospitalManagement.Application.Extensions
             services.AddScoped<GetPatientByIdUseCase>();
             services.AddScoped<SearchPatientsUseCase>();
             services.AddScoped<GetPatientAiSummaryUseCase>();
+            services.AddScoped<CheckDrugInteractionsUseCase>();
 
             // Register Appointment Use Cases
             services.AddScoped<ScheduleAppointmentUseCase>();

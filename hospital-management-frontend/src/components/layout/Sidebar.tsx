@@ -10,6 +10,7 @@ import {
   FileText,
   Building2,
   HeartPulse,
+  Pill,
 } from 'lucide-react';
 import styles from './sidebar.module.scss';
 
@@ -25,6 +26,7 @@ const navItems: NavItem[] = [
   { label: 'Doctors',         href: '/doctors',         icon: <Stethoscope /> },
   { label: 'Appointments',    href: '/appointments',    icon: <CalendarDays /> },
   { label: 'Medical Records', href: '/medical-records', icon: <FileText /> },
+  { label: 'Drug Checker',    href: '/drug-interactions', icon: <Pill /> },
   { label: 'Departments',     href: '/departments',     icon: <Building2 /> },
 ];
 

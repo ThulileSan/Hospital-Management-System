@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Moq;
 using FluentAssertions;
 using HospitalManagement.Application.DTOs.Patients;
+using HospitalManagement.Application.Interfaces;
 using HospitalManagement.Application.Mappings;
 using HospitalManagement.Application.UseCases.PatientUseCases;
 using HospitalManagement.Domain.Common.Exceptions;
@@ -18,12 +19,17 @@ namespace HospitalManagement.Tests.PatientUseCasesTests.PatientControllerTests
     {
         private readonly IMapper _mapper;
         private readonly Mock<IPatientRepository> _patientRepositoryMock = new();
+        private readonly Mock<IPrescriptionRepository> _prescriptionRepositoryMock = new();
+        private readonly Mock<IMedicalRecordRepository> _medicalRecordRepositoryMock = new();
+        private readonly Mock<IAiService> _aiServiceMock = new();
         private readonly PatientsController _patientsController;
 
         private readonly AddPatientUseCase _addPatientUseCase;
         private readonly UpdatePatientUseCase _updatePatientUseCase;
         private readonly GetPatientByIdUseCase _getPatientByIdUseCase;
         private readonly SearchPatientsUseCase _searchPatientsUseCase;
+        private readonly GetPatientAiSummaryUseCase _getPatientAiSummaryUseCase;
+        private readonly CheckDrugInteractionsUseCase _checkDrugInteractionsUseCase;
 
         public PatientControllerTests()
         {
@@ -37,12 +43,23 @@ namespace HospitalManagement.Tests.PatientUseCasesTests.PatientControllerTests
             _updatePatientUseCase = new UpdatePatientUseCase(_patientRepositoryMock.Object, _mapper);
             _getPatientByIdUseCase = new GetPatientByIdUseCase(_patientRepositoryMock.Object, _mapper);
             _searchPatientsUseCase = new SearchPatientsUseCase(_patientRepositoryMock.Object, _mapper);
+            _getPatientAiSummaryUseCase = new GetPatientAiSummaryUseCase(
+                _patientRepositoryMock.Object,
+                _medicalRecordRepositoryMock.Object,
+                _aiServiceMock.Object);
+            _checkDrugInteractionsUseCase = new CheckDrugInteractionsUseCase(
+                _patientRepositoryMock.Object,
+                _prescriptionRepositoryMock.Object,
+                _medicalRecordRepositoryMock.Object,
+                _aiServiceMock.Object);
 
             _patientsController = new PatientsController(
                 _addPatientUseCase,
                 _updatePatientUseCase,
                 _getPatientByIdUseCase,
-                _searchPatientsUseCase
+                _searchPatientsUseCase,
+                _getPatientAiSummaryUseCase,
+                _checkDrugInteractionsUseCase
             );
         }
 

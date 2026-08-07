@@ -32,6 +32,3 @@ export const searchPatients = (params: PatientSearchDto) => {
   ).toString();
   return request<PatientDto[]>(`/patients/search${qs ? `?${qs}` : ''}`);
 };
-
-export const getPatientAiSummary = (id: number) =>
-  request<{ summary: string }>(`/patients/${id}/ai-summary`);
